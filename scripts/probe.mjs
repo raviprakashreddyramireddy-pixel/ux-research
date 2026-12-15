@@ -3,9 +3,13 @@
  * probe.mjs — Pure-user multi-page, multi-viewport website crawler & UX telemetry extractor.
  * Usage: node probe.mjs <url> [--max-pages 6] [--out .uxprobe] [--wait 600]
  */
+import { execSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
 
 const args = process.argv.slice(2);
 const flag = (name, fallback) => {
@@ -25,11 +29,18 @@ const screensDir = join(outDir, 'screens');
 const waitMs = Number(flag('wait', '600')) || 600;
 
 async function loadPlaywright() {
+  const roots = [process.cwd(), join(HERE, '..')];
+  try {
+    const g = execSync('npm root -g', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    if (g) roots.push(dirname(g));
+  } catch {}
   for (const pkg of ['playwright', 'playwright-core']) {
     try { return await import(pkg); } catch {}
-    try { return createRequire(join(process.cwd(), 'package.json'))(pkg); } catch {}
+    for (const root of roots) {
+      try { return createRequire(join(root, 'package.json'))(pkg); } catch {}
+    }
   }
-  console.error('Playwright is required. Run: npm install -D playwright && npx playwright install chromium');
+  console.error('Playwright is required. Run: npm install -D playwright-core (or playwright)');
   process.exit(1);
 }
 
