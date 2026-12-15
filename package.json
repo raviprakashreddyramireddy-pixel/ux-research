@@ -1,0 +1,12 @@
+{
+  "name": "ux-research",
+  "version": "1.0.0",
+  "description": "Test any website as a pure first-time user and generate an actionable UX change report.",
+  "type": "module",
+  "bin": {
+    "ux-research": "./scripts/ux-research.mjs"
+  },
+  "scripts": {
+    "test": "node --test scripts/tests/diagnose.test.mjs"
+  }
+}

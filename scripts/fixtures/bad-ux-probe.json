@@ -1,0 +1,58 @@
+{
+  "targetUrl": "https://fixture.test",
+  "probedAt": "2026-12-15T12:00:00.000Z",
+  "pagesProbed": 1,
+  "pages": [
+    {
+      "url": "https://fixture.test/",
+      "path": "/",
+      "slug": "home",
+      "viewports": {
+        "desktop": {
+          "status": 200,
+          "loadTimeMs": 1200,
+          "screenshot": "screens/home-desktop.png",
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedRequests": [],
+          "title": "Fixture",
+          "h1Text": null,
+          "wordCount": 120,
+          "horizontalOverflow": false,
+          "aboveFoldCtaCount": 0,
+          "navLinks": 10,
+          "inputCount": 2,
+          "unlabelledInputs": 2,
+          "brokenImages": [],
+          "missingAlt": 1,
+          "headingSkips": 1,
+          "smallTextCount": 0,
+          "lowContrastSamples": [{ "text": "Muted link", "ratio": 2.4 }],
+          "smallTapTargets": []
+        },
+        "mobile": {
+          "status": 200,
+          "loadTimeMs": 1300,
+          "screenshot": "screens/home-mobile.png",
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedRequests": [],
+          "title": "Fixture",
+          "h1Text": null,
+          "wordCount": 120,
+          "horizontalOverflow": true,
+          "aboveFoldCtaCount": 0,
+          "navLinks": 2,
+          "inputCount": 2,
+          "unlabelledInputs": 2,
+          "brokenImages": ["https://fixture.test/missing.png"],
+          "missingAlt": 0,
+          "headingSkips": 0,
+          "smallTextCount": 3,
+          "lowContrastSamples": [],
+          "smallTapTargets": [{ "text": "Menu", "w": 24, "h": 24 }]
+        }
+      }
+    }
+  ]
+}

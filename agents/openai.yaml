@@ -1,0 +1,12 @@
+interface:
+  display_name: UX Research
+  short_description: Test any website as a first-time user and generate an actionable UX change report.
+  default_prompts:
+    - "$ux-research https://example.com"
+    - "$ux-research https://example.com 'find pricing and sign up'"
+    - "$ux-research http://localhost:3000 'complete checkout on mobile'"
+
+policy:
+  allow_implicit_invocation: true
+
+dependencies: []
