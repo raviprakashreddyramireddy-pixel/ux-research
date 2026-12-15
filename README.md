@@ -77,4 +77,4 @@ node scripts/ux-research.mjs https://example.com --max-pages 6
 node scripts/compare.mjs https://site1.com https://site2.com https://site3.com --topic "Roofing in Austin"
 ```
 
-See [`examples/sample-CHANGES.md`](examples/sample-CHANGES.md) to preview what a finished report looks like.
+See [`examples/sample-CHANGES.md`](examples/sample-CHANGES.md) and [`examples/sample-ux-report.html`](examples/sample-ux-report.html) to preview what a finished report looks like.

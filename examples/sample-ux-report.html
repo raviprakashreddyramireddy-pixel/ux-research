@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pure User UX Report — https://fixture.test</title>
+<style>
+  :root {
+    --bg: #f6f6f4; --surface: #ffffff; --ink: #161615; --muted: #5f5f5a;
+    --line: rgba(22,22,21,0.1); --p0: #b91c1c; --p0-bg: #fef2f2;
+    --p1: #b45309; --p1-bg: #fffbeb; --p2: #1d4ed8; --p2-bg: #eff6ff;
+    --accent: #161615;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 32px 24px 64px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0 0 6px; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
+  .meta { color: var(--muted); font-size: 14px; }
+  .score-box { display: flex; align-items: baseline; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 20px; }
+  .score { font-size: 36px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0; }
+  .pill { border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 7px 14px; border-radius: 8px; font-size: 14px; cursor: pointer; font-weight: 500; }
+  .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 24px; align-items: start; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .cards { display: flex; flex-direction: column; gap: 14px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .card-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .badge { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; }
+  .badge-P0 { background: var(--p0-bg); color: var(--p0); }
+  .badge-P1 { background: var(--p1-bg); color: var(--p1); }
+  .badge-P2 { background: var(--p2-bg); color: var(--p2); }
+  .loc { font-size: 13px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, monospace; }
+  .card h3 { margin: 0 0 10px; font-size: 17px; font-weight: 600; }
+  .row { font-size: 14px; margin: 6px 0; }
+  .row strong { font-weight: 600; }
+  .fix { margin-top: 10px; padding: 10px 12px; background: #f8faf8; border-left: 3px solid #15803d; border-radius: 4px; font-size: 14px; }
+  .viewer { position: sticky; top: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .viewer-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  select { padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line); font-size: 14px; background: var(--surface); }
+  .shot { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; max-height: 70vh; object-fit: contain; background: #eee; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Pure User UX Report</h1>
+      <div class="meta">https://fixture.test · 1 page(s) tested across desktop &amp; mobile</div>
+    </div>
+    <div class="score-box">
+      <div>
+        <div class="meta">Usability Score</div>
+        <div class="score">8<span style="font-size:18px;color:var(--muted)">/100</span></div>
+      </div>
+      <div class="meta">P0: 2 · P1: 8 · P2: 3</div>
+    </div>
+  </header>
+
+  <div class="pills" id="filters">
+    <button class="pill active" data-sev="ALL">All (13)</button>
+    <button class="pill" data-sev="P0">P0 Blockers (2)</button>
+    <button class="pill" data-sev="P1">P1 High Friction (8)</button>
+    <button class="pill" data-sev="P2">P2 Polish (3)</button>
+  </div>
+
+  <div class="grid">
+    <div class="cards" id="cards">
+      
+        <article class="card" data-sev="P0" data-page="/" data-vp="mobile">
+          <div class="card-top">
+            <span class="badge badge-P0">P0</span>
+            <span class="loc">/ · mobile</span>
+            <span class="meta">Mobile &amp; Touch Ergonomics</span>
+          </div>
+          <h3>Horizontal scrolling detected on mobile</h3>
+          <div class="row"><strong>User experienced:</strong> On mobile, content overflows past the screen width, forcing the user to pan sideways.</div>
+          <div class="row"><strong>Why it hurts:</strong> Sideways scrolling breaks reading flow and hides buttons off-screen.</div>
+          <div class="fix"><strong>Exact change:</strong> Set `overflow-x: clip` on `html, body`, replace fixed pixel widths with `max-width: 100%`, and use `minmax(0, 1fr)` on grid tracks.</div>
+        </article>
+      
+        <article class="card" data-sev="P0" data-page="/" data-vp="mobile">
+          <div class="card-top">
+            <span class="badge badge-P0">P0</span>
+            <span class="loc">/ · mobile</span>
+            <span class="meta">Feedback, Errors &amp; Dead Ends</span>
+          </div>
+          <h3>1 broken image(s) fail to load</h3>
+          <div class="row"><strong>User experienced:</strong> User sees broken image icons on / (https://fixture.test/missing.png).</div>
+          <div class="row"><strong>Why it hurts:</strong> Broken visuals make the site feel abandoned or untrustworthy.</div>
+          <div class="fix"><strong>Exact change:</strong> Fix the image URLs/paths, serve valid assets, and add graceful fallback styling.</div>
+        </article>
+      
+        <article class="card" data-sev="P1" data-page="/" data-vp="desktop">
+          <div class="card-top">
+            <span class="badge badge-P1">P1</span>
+            <span class="loc">/ · desktop</span>
+            <span class="meta">First-5-Seconds Clarity</span>
+          </div>
+          <h3>Missing main H1 heading</h3>
+          <div class="row"><strong>User experienced:</strong> First-time visitor lands on the page without a clear primary headline.</div>
+          <div class="row"><strong>Why it hurts:</strong> Without a dominant H1, users struggle to understand what the page offers in the first 5 seconds.</div>
+          <div class="fix"><strong>Exact change:</strong> Add one clear `&lt;h1&gt;` above the fold stating what this page does for the user.</div>
+        </article>
+      
+        <article class="card" data-sev="P1" data-page="/" data-vp="desktop">
+          <div class="card-top">
+            <span class="badge badge-P1">P1</span>
+            <span class="loc">/ · desktop</span>
+            <span class="meta">First-5-Seconds Clarity</span>
+          </div>
+          <h3>No interactive action visible above the fold on desktop</h3>
+          <div class="row"><strong>User experienced:</strong> On desktop, the user sees zero buttons or links in the initial viewport and has to scroll just to figure out what to do next.</div>
+          <div class="row"><strong>Why it hurts:</strong> Users hesitate when there is no obvious next step.</div>
+          <div class="fix"><strong>Exact change:</strong> Place one clear primary CTA button above the fold alongside the headline.</div>
+        </article>
+      
+        <article class="card" data-sev="P1" data-page="/" data-vp="desktop">
+          <div class="card-top">
+            <span class="badge badge-P1">P1</span>
+            <span class="loc">/ · desktop</span>
+            <span class="meta">Navigation &amp; Information Scent</span>
+          </div>
+          <h3>Top navigation has 10 links (choice overload)</h3>
+          <div class="row"><strong>User experienced:</strong> User scans 10 competing links in the header and has to pause to decide where to click.</div>
+          <div class="row"><strong>Why it hurts:</strong> Hick's Law: too many top-level choices slow down decision-making and dilute the primary path.</div>
+          <div class="fix"><strong>Exact change:</strong> Reduce top-level nav links to 4–6 clear destinations and move secondary links to the footer or a grouped menu.</div>
+        </article>
+      
+        <article class="card" data-sev="P1" data-page="/" data-vp="desktop">
+          <div class="card-top">
+            <span class="badge badge-P1">P1</span>
+            <span class="loc">/ · desktop</span>
+            <span class="meta">Task &amp; Form Friction</span>
+          </div>
+          <h3>2 form input(s) missing visible or accessible labels</h3>
+          <div class="row"><strong>User experienced:</strong> When the user clicks into a form field, placeholder text disappears or screen readers announce an unlabelled input.</div>
+          <div class="row"><strong>Why it hurts:</strong> Users forget what the field asks for mid-typing and make more validation errors.</div>
+          <div class="fix"><strong>Exact change:</strong> Add explicit `&lt;label for=&quot;...&quot;&gt;` elements above each input (never rely on placeholder text alone).</div>
+        </article>
+      
+        <article class="card" data-sev="P1" data-page="/" data-vp="desktop">
+          <div class="card-top">
+            <span class="badge badge-P1">P1</span>
+            <span class="loc">/ · desktop</span>
+            <span class="meta">Accessibility &amp; Readability</span>
+          </div>
+          <h3>Low text contrast detected (down to 2.4:1)</h3>
+          <div class="row"><strong>User experienced:</strong> Text like &quot;Muted link&quot; blends into its background (2.4:1 vs WCAG 4.5:1 minimum).</div>
+          <div class="row"><strong>Why it hurts:</strong> Users on bright screens or with low vision strain to read key labels.</div>
+          <div class="fix"><strong>Exact change:</strong> Darken text (or lighten it on dark surfaces) so all body/UI text meets at least `4.5:1` contrast.</div>
+        </article>
+      
+        <article class="card" data-sev="P1" data-page="/" data-vp="mobile">
+          <div class="card-top">
+            <span class="badge badge-P1">P1</span>
+            <span class="loc">/ · mobile</span>
+            <span class="meta">First-5-Seconds Clarity</span>
+          </div>
+          <h3>No interactive action visible above the fold on mobile</h3>
+          <div class="row"><strong>User experienced:</strong> On mobile, the user sees zero buttons or links in the initial viewport and has to scroll just to figure out what to do next.</div>
+          <div class="row"><strong>Why it hurts:</strong> Users hesitate when there is no obvious next step.</div>
+          <div class="fix"><strong>Exact change:</strong> Place one clear primary CTA button above the fold alongside the headline.</div>
+        </article>
+      
+        <article class="card" data-sev="P1" data-page="/" data-vp="mobile">
+          <div class="card-top">
+            <span class="badge badge-P1">P1</span>
+            <span class="loc">/ · mobile</span>
+            <span class="meta">Task &amp; Form Friction</span>
+          </div>
+          <h3>2 form input(s) missing visible or accessible labels</h3>
+          <div class="row"><strong>User experienced:</strong> When the user clicks into a form field, placeholder text disappears or screen readers announce an unlabelled input.</div>
+          <div class="row"><strong>Why it hurts:</strong> Users forget what the field asks for mid-typing and make more validation errors.</div>
+          <div class="fix"><strong>Exact change:</strong> Add explicit `&lt;label for=&quot;...&quot;&gt;` elements above each input (never rely on placeholder text alone).</div>
+        </article>
+      
+        <article class="card" data-sev="P1" data-page="/" data-vp="mobile">
+          <div class="card-top">
+            <span class="badge badge-P1">P1</span>
+            <span class="loc">/ · mobile</span>
+            <span class="meta">Mobile &amp; Touch Ergonomics</span>
+          </div>
+          <h3>1 mobile tap target(s) smaller than 44×44px</h3>
+          <div class="row"><strong>User experienced:</strong> Thumb taps on mobile miss or hit neighboring links on small controls like &quot;Menu&quot; (24×24px).</div>
+          <div class="row"><strong>Why it hurts:</strong> Fitts's Law: targets under 44×44px cause frequent mis-taps on touchscreens.</div>
+          <div class="fix"><strong>Exact change:</strong> Increase clickable padding/min-height to at least `44px × 44px` with `&gt;= 8px` gap between adjacent targets.</div>
+        </article>
+      
+        <article class="card" data-sev="P2" data-page="/" data-vp="desktop">
+          <div class="card-top">
+            <span class="badge badge-P2">P2</span>
+            <span class="loc">/ · desktop</span>
+            <span class="meta">Accessibility &amp; Readability</span>
+          </div>
+          <h3>1 image(s) missing alt attributes</h3>
+          <div class="row"><strong>User experienced:</strong> Screen-reader users hear raw filenames or nothing at all for images.</div>
+          <div class="row"><strong>Why it hurts:</strong> Breaks accessibility compliance and leaves context missing when images fail to load.</div>
+          <div class="fix"><strong>Exact change:</strong> Add descriptive `alt=&quot;...&quot;` text on meaningful images and `alt=&quot;&quot;` on decorative ones.</div>
+        </article>
+      
+        <article class="card" data-sev="P2" data-page="/" data-vp="desktop">
+          <div class="card-top">
+            <span class="badge badge-P2">P2</span>
+            <span class="loc">/ · desktop</span>
+            <span class="meta">Accessibility &amp; Readability</span>
+          </div>
+          <h3>1 heading level skip(s) (e.g., H1 → H3)</h3>
+          <div class="row"><strong>User experienced:</strong> Document outline jumps levels, making scanning by hierarchy harder.</div>
+          <div class="row"><strong>Why it hurts:</strong> Weakens visual hierarchy and breaks screen-reader landmark navigation.</div>
+          <div class="fix"><strong>Exact change:</strong> Use sequential heading levels (`h1` → `h2` → `h3`) for structure, and CSS classes for visual sizing.</div>
+        </article>
+      
+        <article class="card" data-sev="P2" data-page="/" data-vp="mobile">
+          <div class="card-top">
+            <span class="badge badge-P2">P2</span>
+            <span class="loc">/ · mobile</span>
+            <span class="meta">Accessibility &amp; Readability</span>
+          </div>
+          <h3>3 text element(s) smaller than 12px</h3>
+          <div class="row"><strong>User experienced:</strong> Fine print and micro-labels require squinting, especially on mobile.</div>
+          <div class="row"><strong>Why it hurts:</strong> Reduces legibility and slows down scanning.</div>
+          <div class="fix"><strong>Exact change:</strong> Raise micro-labels to at least `12px–13px` and body copy to `&gt;= 16px`.</div>
+        </article>
+      
+    </div>
+
+    <aside class="viewer">
+      <div class="viewer-bar">
+        <select id="pageSelect">
+          <option value="0">/</option>
+        </select>
+        <div>
+          <button class="pill active" id="vpDesktop" data-vp="desktop">Desktop</button>
+          <button class="pill" id="vpMobile" data-vp="mobile">Mobile</button>
+        </div>
+      </div>
+      <img id="shotImg" class="shot" alt="Captured page screenshot" src="">
+    </aside>
+  </div>
+</div>
+
+<script>
+  const screens = [{"path":"/","url":"https://fixture.test/","desktop":"","mobile":""}];
+  let activeVp = 'desktop';
+  const pageSelect = document.getElementById('pageSelect');
+  const shotImg = document.getElementById('shotImg');
+  const updateShot = () => {
+    const p = screens[Number(pageSelect.value)] || screens[0];
+    if (p) shotImg.src = p[activeVp] || p.desktop || p.mobile || '';
+  };
+  pageSelect.addEventListener('change', updateShot);
+  document.querySelectorAll('[data-vp]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeVp = btn.dataset.vp;
+      document.querySelectorAll('[data-vp]').forEach((b) => b.classList.toggle('active', b === btn));
+      updateShot();
+    });
+  });
+  document.querySelectorAll('#filters .pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const sev = btn.dataset.sev;
+      document.querySelectorAll('#filters .pill').forEach((b) => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('#cards .card').forEach((c) => {
+        c.style.display = (sev === 'ALL' || c.dataset.sev === sev) ? '' : 'none';
+      });
+    });
+  });
+  document.querySelectorAll('#cards .card').forEach((c) => {
+    c.addEventListener('click', () => {
+      const idx = screens.findIndex((s) => s.path === c.dataset.page);
+      if (idx >= 0) {
+        pageSelect.value = String(idx);
+        if (c.dataset.vp === 'mobile' || c.dataset.vp === 'desktop') {
+          activeVp = c.dataset.vp;
+          document.querySelectorAll('[data-vp]').forEach((b) => b.classList.toggle('active', b.dataset.vp === activeVp));
+        }
+        updateShot();
+      }
+    });
+  });
+</script>
+</body>
+</html>
