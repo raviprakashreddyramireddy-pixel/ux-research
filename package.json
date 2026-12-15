@@ -1,10 +1,38 @@
 {
   "name": "ux-research",
-  "version": "1.0.0",
-  "description": "Test any website as a pure first-time user and generate an actionable UX change report.",
+  "version": "1.2.0",
+  "description": "Test any website as a pure first-time user across desktop & mobile, or benchmark live competitors, and generate an actionable UX change report.",
   "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/raviprakashreddyramireddy-pixel/ux-research.git"
+  },
+  "keywords": [
+    "ux-research",
+    "ai-skills",
+    "usability-testing",
+    "ui-ux",
+    "playwright",
+    "claude-code",
+    "cursor",
+    "codex"
+  ],
   "bin": {
-    "ux-research": "./scripts/ux-research.mjs"
+    "ux-research": "./scripts/ux-research.mjs",
+    "ux-compare": "./scripts/compare.mjs"
+  },
+  "files": [
+    "SKILL.md",
+    "README.md",
+    "LICENSE",
+    "agents/",
+    "references/",
+    "examples/",
+    "scripts/"
+  ],
+  "dependencies": {
+    "playwright-core": "^1.49.0"
   },
   "scripts": {
     "test": "node --test scripts/tests/*.test.mjs"

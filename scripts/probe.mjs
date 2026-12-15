@@ -149,6 +149,17 @@ try {
           return s.display !== 'none' && s.visibility !== 'hidden' && parseFloat(s.opacity) > 0 && r.width > 0 && r.height > 0;
         };
 
+        const pinPct = (el) => {
+          const r = el.getBoundingClientRect();
+          const cx = r.left + r.width / 2;
+          const cy = r.top + r.height / 2;
+          if (cy < 0 || cy > window.innerHeight || cx < 0 || cx > window.innerWidth) return null;
+          return {
+            xPct: Math.max(3, Math.min(97, Math.round((cx / window.innerWidth) * 100))),
+            yPct: Math.max(3, Math.min(97, Math.round((cy / window.innerHeight) * 100))),
+          };
+        };
+
         const relLum = (rgbStr) => {
           const m = rgbStr.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
           if (!m) return null;
@@ -182,24 +193,29 @@ try {
           ? interactives
               .map((el) => {
                 const r = el.getBoundingClientRect();
-                return { text: (el.innerText || el.getAttribute('aria-label') || el.tagName).trim().slice(0, 40), w: Math.round(r.width), h: Math.round(r.height) };
+                const pin = pinPct(el);
+                return { text: (el.innerText || el.getAttribute('aria-label') || el.tagName).trim().slice(0, 40), w: Math.round(r.width), h: Math.round(r.height), ...(pin || {}) };
               })
               .filter((t) => (t.w < 44 || t.h < 44) && t.w > 0 && t.h > 0)
               .slice(0, 15)
           : [];
 
         // Top nav links
+        const navEl = document.querySelector('header nav, nav');
+        const navPin = navEl ? pinPct(navEl) : null;
         const navLinks = [...document.querySelectorAll('header nav a, nav a')].filter(vis).length;
 
         // Forms & unlabelled inputs
         const inputs = [...document.querySelectorAll('input:not([type="hidden"]), select, textarea')].filter(vis);
-        const unlabelledInputs = inputs.filter((el) => {
+        const unlabelledEls = inputs.filter((el) => {
           const id = el.id;
           const hasFor = id && document.querySelector(`label[for="${CSS.escape(id)}"]`);
           const wrapped = el.closest('label');
           const aria = el.getAttribute('aria-label') || el.getAttribute('aria-labelledby');
           return !hasFor && !wrapped && !aria;
-        }).length;
+        });
+        const unlabelledInputs = unlabelledEls.length;
+        const unlabelledPin = unlabelledEls[0] ? pinPct(unlabelledEls[0]) : null;
 
         // Images: broken or missing alt
         const imgs = [...document.querySelectorAll('img')];
@@ -223,9 +239,11 @@ try {
           if (lowContrastSamples.length < 8 && cs.backgroundColor && !cs.backgroundColor.endsWith(', 0)')) {
             const ratio = contrastRatio(cs.color, cs.backgroundColor);
             if (ratio !== null && ratio < 4.5) {
+              const pin = pinPct(el);
               lowContrastSamples.push({
                 text: el.innerText.trim().slice(0, 40),
                 ratio: Number(ratio.toFixed(2)),
+                ...(pin || {}),
               });
             }
           }
@@ -241,8 +259,10 @@ try {
           horizontalOverflow,
           aboveFoldCtaCount: aboveFoldCtas.length,
           navLinks,
+          navPin,
           inputCount: inputs.length,
           unlabelledInputs,
+          unlabelledPin,
           brokenImages,
           missingAlt,
           headingSkips,

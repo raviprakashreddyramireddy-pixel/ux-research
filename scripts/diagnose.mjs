@@ -74,6 +74,7 @@ for (const page of probe.pages) {
         dimension: 'First-5-Seconds Clarity',
         page: page.path,
         viewport: vpName,
+        pin: { xPct: 50, yPct: 22 },
         title: 'Missing main H1 heading',
         userExperience: 'First-time visitor lands on the page without a clear primary headline.',
         whyItHurts: 'Without a dominant H1, users struggle to understand what the page offers in the first 5 seconds.',
@@ -87,6 +88,7 @@ for (const page of probe.pages) {
         dimension: 'First-5-Seconds Clarity',
         page: page.path,
         viewport: vpName,
+        pin: { xPct: 50, yPct: 45 },
         title: `No interactive action visible above the fold on ${vpName}`,
         userExperience: `On ${vpName}, the user sees zero buttons or links in the initial viewport and has to scroll just to figure out what to do next.`,
         whyItHurts: 'Users hesitate when there is no obvious next step.',
@@ -101,6 +103,7 @@ for (const page of probe.pages) {
         dimension: 'Navigation & Information Scent',
         page: page.path,
         viewport: vpName,
+        pin: vp.navPin || { xPct: 55, yPct: 6 },
         title: `Top navigation has ${vp.navLinks} links (choice overload)`,
         userExperience: `User scans ${vp.navLinks} competing links in the header and has to pause to decide where to click.`,
         whyItHurts: "Hick's Law: too many top-level choices slow down decision-making and dilute the primary path.",
@@ -115,6 +118,7 @@ for (const page of probe.pages) {
         dimension: 'Task & Form Friction',
         page: page.path,
         viewport: vpName,
+        pin: vp.unlabelledPin || { xPct: 50, yPct: 55 },
         title: `${vp.unlabelledInputs} form input(s) missing visible or accessible labels`,
         userExperience: 'When the user clicks into a form field, placeholder text disappears or screen readers announce an unlabelled input.',
         whyItHurts: 'Users forget what the field asks for mid-typing and make more validation errors.',
@@ -124,12 +128,14 @@ for (const page of probe.pages) {
 
     // P1: Small mobile tap targets
     if (vpName === 'mobile' && vp.smallTapTargets.length > 0) {
+      const first = vp.smallTapTargets[0];
       const sample = vp.smallTapTargets.slice(0, 3).map((t) => `"${t.text}" (${t.w}×${t.h}px)`).join(', ');
       addFinding({
         severity: 'P1',
         dimension: 'Mobile & Touch Ergonomics',
         page: page.path,
         viewport: 'mobile',
+        pin: first.xPct ? { xPct: first.xPct, yPct: first.yPct } : { xPct: 85, yPct: 8 },
         title: `${vp.smallTapTargets.length} mobile tap target(s) smaller than 44×44px`,
         userExperience: `Thumb taps on mobile miss or hit neighboring links on small controls like ${sample}.`,
         whyItHurts: "Fitts's Law: targets under 44×44px cause frequent mis-taps on touchscreens.",
@@ -145,6 +151,7 @@ for (const page of probe.pages) {
         dimension: 'Accessibility & Readability',
         page: page.path,
         viewport: vpName,
+        pin: sample.xPct ? { xPct: sample.xPct, yPct: sample.yPct } : undefined,
         title: `Low text contrast detected (down to ${sample.ratio}:1)`,
         userExperience: `Text like "${sample.text}" blends into its background (${sample.ratio}:1 vs WCAG 4.5:1 minimum).`,
         whyItHurts: 'Users on bright screens or with low vision strain to read key labels.',

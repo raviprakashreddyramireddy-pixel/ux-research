@@ -132,7 +132,13 @@ const html = `<!doctype html>
   .viewer { position: sticky; top: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
   .viewer-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
   select { padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line); font-size: 14px; background: var(--surface); }
-  .shot { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; max-height: 70vh; object-fit: contain; background: #eee; }
+  .shot-stage { position: relative; display: inline-block; width: 100%; }
+  .shot { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; background: #eee; }
+  .pin { position: absolute; transform: translate(-50%, -50%); width: 24px; height: 24px; border-radius: 999px; border: 2px solid #fff; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.28); }
+  .pin-P0 { background: #dc2626; }
+  .pin-P1 { background: #d97706; }
+  .pin-P2 { background: #2563eb; }
+  .card.highlight { outline: 2px solid var(--accent); }
 </style>
 </head>
 <body>
@@ -160,10 +166,10 @@ const html = `<!doctype html>
 
   <div class="grid">
     <div class="cards" id="cards">
-      ${allFindings.length === 0 ? '<div class="card"><h3>No friction issues found</h3><p class="meta">All tested pages passed baseline pure-user checks.</p></div>' : allFindings.map((f) => `
-        <article class="card" data-sev="${esc(f.severity)}" data-page="${esc(f.page)}" data-vp="${esc(f.viewport)}">
+      ${allFindings.length === 0 ? '<div class="card"><h3>No friction issues found</h3><p class="meta">All tested pages passed baseline pure-user checks.</p></div>' : allFindings.map((f, idx) => `
+        <article class="card" id="card-${idx}" data-idx="${idx}" data-sev="${esc(f.severity)}" data-page="${esc(f.page)}" data-vp="${esc(f.viewport)}">
           <div class="card-top">
-            <span class="badge badge-${esc(f.severity)}">${esc(f.severity)}</span>
+            <span class="badge badge-${esc(f.severity)}">#${idx + 1} · ${esc(f.severity)}</span>
             <span class="loc">${esc(f.page)} · ${esc(f.viewport)}</span>
             <span class="meta">${esc(f.dimension)}</span>
           </div>
@@ -185,20 +191,51 @@ const html = `<!doctype html>
           <button class="pill" id="vpMobile" data-vp="mobile">Mobile</button>
         </div>
       </div>
-      <img id="shotImg" class="shot" alt="Captured page screenshot" src="${pageScreens[0]?.desktop || ''}">
+      <div class="shot-stage">
+        <img id="shotImg" class="shot" alt="Captured page screenshot" src="${pageScreens[0]?.desktop || ''}">
+        <div id="pinLayer"></div>
+      </div>
     </aside>
   </div>
 </div>
 
 <script>
   const screens = ${JSON.stringify(pageScreens)};
+  const findings = ${JSON.stringify(allFindings.map((f, idx) => ({ idx, severity: f.severity, page: f.page, viewport: f.viewport, pin: f.pin || null, title: f.title })))};
   let activeVp = 'desktop';
   const pageSelect = document.getElementById('pageSelect');
   const shotImg = document.getElementById('shotImg');
+  const pinLayer = document.getElementById('pinLayer');
+  const renderPins = (pagePath) => {
+    pinLayer.innerHTML = '';
+    findings
+      .filter((f) => f.page === pagePath && f.viewport === activeVp && f.pin)
+      .forEach((f) => {
+        const btn = document.createElement('button');
+        btn.className = 'pin pin-' + f.severity;
+        btn.style.left = f.pin.xPct + '%';
+        btn.style.top = f.pin.yPct + '%';
+        btn.textContent = String(f.idx + 1);
+        btn.title = f.title;
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#cards .card').forEach((c) => c.classList.remove('highlight'));
+          const card = document.getElementById('card-' + f.idx);
+          if (card) {
+            card.classList.add('highlight');
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+        pinLayer.appendChild(btn);
+      });
+  };
   const updateShot = () => {
     const p = screens[Number(pageSelect.value)] || screens[0];
-    if (p) shotImg.src = p[activeVp] || p.desktop || p.mobile || '';
+    if (p) {
+      shotImg.src = p[activeVp] || p.desktop || p.mobile || '';
+      renderPins(p.path);
+    }
   };
+  updateShot();
   pageSelect.addEventListener('change', updateShot);
   document.querySelectorAll('[data-vp]').forEach((btn) => {
     btn.addEventListener('click', () => {
