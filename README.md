@@ -1,6 +1,14 @@
 # UX Research (`ux-research`)
 
+[![npm version](https://img.shields.io/npm/v/ux-research.svg)](https://www.npmjs.com/package/ux-research)
+[![npm downloads](https://img.shields.io/npm/dm/ux-research.svg)](https://www.npmjs.com/package/ux-research)
+
 **Check any website like a brand-new visitor—or research all your competitors in one go—and get a simple report telling you what to fix.**
+
+### Try It Right Now in 1 Line (No Setup Needed)
+```bash
+npx ux-research https://example.com
+```
 
 When you build a website, it's hard to see what confuses a first-time visitor. And when you're about to design a new website, opening 10 competitor sites one by one takes hours.
 
@@ -65,16 +73,16 @@ You can add this skill to any of these AI coding assistants by running one comma
 
 ---
 
-## Run Without an AI Assistant (Terminal)
+## Run Without an AI Assistant (1-Line Terminal Command)
 
-If you have **Node.js 18+** and **Playwright** (`npm install -D playwright && npx playwright install chromium`):
+Requires **Node.js 18+**:
 
 ```bash
-# Check one website
-node scripts/ux-research.mjs https://example.com --max-pages 6
+# Check one website (creates ux-report.html + CHANGES.md)
+npx ux-research https://example.com --max-pages 6
 
-# Compare multiple websites side by side
-node scripts/compare.mjs https://site1.com https://site2.com https://site3.com --topic "Roofing in Austin"
+# Compare multiple websites side by side (creates market-report.html + MARKET-BENCHMARK.md)
+npx --package=ux-research ux-compare https://site1.com https://site2.com https://site3.com --topic "Roofing in Austin"
 ```
 
 See [`examples/sample-CHANGES.md`](examples/sample-CHANGES.md) and [`examples/sample-ux-report.html`](examples/sample-ux-report.html) to preview what a finished report looks like.
