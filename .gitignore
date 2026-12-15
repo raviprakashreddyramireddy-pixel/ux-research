@@ -2,4 +2,6 @@ node_modules/
 .uxprobe/
 ux-report.html
 CHANGES.md
+market-report.html
+MARKET-BENCHMARK.md
 .DS_Store

@@ -7,6 +7,6 @@
     "ux-research": "./scripts/ux-research.mjs"
   },
   "scripts": {
-    "test": "node --test scripts/tests/diagnose.test.mjs"
+    "test": "node --test scripts/tests/*.test.mjs"
   }
 }

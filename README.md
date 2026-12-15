@@ -10,17 +10,22 @@ Just like `unslop` polishes visual slop, **`ux-research`** acts as a pure first-
 ## Usage
 
 ### As an AI Skill (Antigravity, Claude Code, Cursor, Codex, OpenCode)
-Prefix any prompt with `/ux-research` or `ux research`:
+Prefix any prompt with `/ux-research`, `ux research`, or `/web-research`:
 
 ```text
 /ux-research https://example.com
 ux research https://example.com "check if a first-time user can find pricing and sign up"
+/web-research roofing company websites in Austin TX
 ```
 
 ### As a 1-Command CLI
 
 ```bash
+# Single-site pure-user audit -> ux-report.html + CHANGES.md
 node scripts/ux-research.mjs https://example.com --max-pages 6
+
+# Multi-site niche/competitor benchmark -> market-report.html + MARKET-BENCHMARK.md
+node scripts/compare.mjs https://site1.com https://site2.com https://site3.com --topic "Roofing in Austin"
 ```
 
 > Requires Node 18+ and Playwright (`npm install -D playwright && npx playwright install chromium`).

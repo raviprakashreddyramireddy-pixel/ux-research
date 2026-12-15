@@ -1,8 +1,8 @@
 ---
 name: ux-research
-description: "Tests an entire website as a pure first-time user across desktop and mobile, uncovers every usability friction point, broken flow, and confusing moment, and generates an interactive UX change report (ux-report.html + CHANGES.md). Use when the user says `ux research <url>` or `/ux-research <url>`."
-argument-hint: "<url> [user goal, e.g. 'sign up and find pricing']"
-version: 1.0.0
+description: "Tests an entire website as a pure first-time user across desktop and mobile, uncovers every usability friction point, or benchmarks multiple live competitor websites in a niche/location (`/web-research`). Generates interactive HTML & Markdown change reports."
+argument-hint: "<url> [goal] | /web-research <niche and location>"
+version: 1.1.0
 metadata:
   opencode/slash: "true"
 ---
@@ -73,3 +73,16 @@ Summarize:
 1. Overall Usability Score & top 3 blockers (`P0`) a real user hits first.
 2. Links to `ux-report.html` and `CHANGES.md`.
 3. Offer to apply the `CHANGES.md` fixes directly (if the user has the site's codebase) and re-run `probe.mjs` + `diagnose.mjs` to verify the score improvement.
+
+---
+
+## Mode 2: Market & Competitor Benchmark (`/web-research <niche & location>`)
+
+Use this mode when a UI/UX designer is building a new site and wants to research live competitors in a specific industry and city/region (e.g., `/web-research roofing company websites in Austin TX`).
+
+1. **Discover Live Competitors:** Load `references/flows/market-benchmark.md` and use web search to find 4–6 real, live websites in that niche and location.
+2. **Probe & Rank All Competitors:** Run `compare.mjs` across the discovered URLs:
+   ```bash
+   node <skill-dir>/scripts/compare.mjs <url1> <url2> <url3> ... --topic "<niche and location>" --max-pages 3
+   ```
+3. **Explain Winners vs. Losers (Observable Signals Only):** Combine the generated `market-report.html` and `MARKET-BENCHMARK.md` with your live walkthrough of each site's screenshots. Report only observable conversion, trust, and activity signals (never invent private traffic or revenue figures), and deliver a concrete UI/UX blueprint for the new website.
